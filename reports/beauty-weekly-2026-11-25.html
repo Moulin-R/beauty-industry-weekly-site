@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週次美容業界動向レポート ｜ 2026年11月25日号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose: #c98a9c;
+    --rose-deep: #a8617a;
+    --gold: #c9a86a;
+    --cream: #faf6f1;
+    --cream-deep: #f1e9e0;
+    --ink: #2e2622;
+    --ink-soft: #6b5d55;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    background: radial-gradient(circle at 20% 10%, #f7e9ec 0%, #f3ece3 45%, #ece2d6 100%);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--ink);
+    overflow-x:hidden;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 32px 16px 48px;
+  }
+
+  .header{
+    text-align:center;
+    max-width:720px;
+    margin-bottom: 28px;
+    opacity:0;
+    animation: fadeDown .8s ease forwards;
+  }
+  .header .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing: 0.35em;
+    font-size: 13px;
+    color: var(--rose-deep);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1{
+    font-family:'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 5vw, 40px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height:1.4;
+  }
+  .header .sub{
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  /* ticker */
+  .ticker-wrap{
+    width:100%;
+    max-width: 880px;
+    height: 56px;
+    overflow:hidden;
+    border-top: 1px solid rgba(169,97,122,0.25);
+    border-bottom: 1px solid rgba(169,97,122,0.25);
+    margin-bottom: 30px;
+    background: #f7eef0;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .ticker-track{
+    display:flex;
+    align-items:center;
+    height: 56px;
+    width: max-content;
+    white-space:nowrap;
+    animation: scrollTicker 50s linear infinite;
+    will-change: transform;
+  }
+  .ticker-track span{
+    flex: 0 0 auto;
+    display:block;
+    padding: 0 30px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--rose-deep);
+    white-space:nowrap;
+  }
+  @keyframes scrollTicker{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-50%); }
+  }
+
+  .slider-stage{
+    position:relative;
+    width:100%;
+    max-width: 620px;
+    perspective: 1400px;
+  }
+
+  .progress-track{
+    width:100%;
+    max-width: 620px;
+    height: 3px;
+    background: rgba(169,97,122,0.15);
+    border-radius: 4px;
+    margin-bottom: 22px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--gold), var(--rose-deep));
+    width: 12.5%;
+    transition: width .45s cubic-bezier(.65,0,.35,1);
+  }
+
+  .cards{
+    position:relative;
+    width:100%;
+    height: 480px;
+  }
+
+  .card{
+    position:absolute;
+    inset:0;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 22px;
+    box-shadow: 0 20px 50px -18px rgba(120,70,90,0.35), inset 0 1px 0 rgba(255,255,255,0.7);
+    padding: 34px 32px 28px;
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform: translateX(40px) scale(.97);
+    pointer-events:none;
+    transition: opacity .5s cubic-bezier(.65,0,.35,1), transform .5s cubic-bezier(.65,0,.35,1);
+  }
+  .card.active{
+    opacity:1;
+    transform: translateX(0) scale(1);
+    pointer-events:auto;
+  }
+  .card.prev{
+    opacity:0;
+    transform: translateX(-40px) scale(.97);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom: 18px;
+  }
+  .tag{
+    display:inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .heat{
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .card h2{
+    font-family:'Noto Serif JP', serif;
+    font-size: clamp(19px, 3.4vw, 24px);
+    line-height:1.55;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .card p.summary{
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    flex-grow:1;
+  }
+  .card .meta{
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(169,97,122,0.3);
+    display:flex;
+    justify-content:space-between;
+    font-size: 11.5px;
+    color: var(--rose-deep);
+    letter-spacing: 0.03em;
+  }
+  .card .num{
+    position:absolute;
+    bottom: 18px;
+    right: 26px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: rgba(169,97,122,0.1);
+    font-weight:600;
+    pointer-events:none;
+  }
+
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 22px;
+    margin-top: 26px;
+  }
+  .nav-btn{
+    width: 46px;
+    height:46px;
+    border-radius:50%;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    color: var(--rose-deep);
+    font-size: 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition: all .25s ease;
+  }
+  .nav-btn:hover{
+    background: var(--rose-deep);
+    color: #fff;
+    transform: scale(1.06);
+  }
+
+  .dots{
+    display:flex;
+    gap: 9px;
+  }
+  .dot{
+    width: 8px;
+    height:8px;
+    border-radius:50%;
+    background: rgba(169,97,122,0.25);
+    cursor:pointer;
+    transition: all .3s ease;
+  }
+  .dot.active{
+    background: var(--rose-deep);
+    width: 22px;
+    border-radius: 5px;
+  }
+
+  .counter{
+    margin-top: 14px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+  }
+
+  .footer-note{
+    margin-top: 34px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align:center;
+    max-width: 560px;
+    line-height: 1.8;
+    opacity: .75;
+  }
+
+  @keyframes fadeDown{
+    from{ opacity:0; transform: translateY(-14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px){
+    .cards{ height: 520px; }
+    .card{ padding: 26px 22px 22px; }
+    .ticker-wrap{ height: 50px; }
+    .ticker-track{ height: 50px; }
+    .ticker-track span{ padding: 0 20px; font-size: 13px; }
+  }
+  @media (max-width: 360px){
+    .cards{ height: 610px; }
+    .card p.summary{ font-size: 14px; }
+  }
+  .back-btn{
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom: 18px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    color: var(--rose-deep);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration:none;
+    transition: all .25s ease;
+  }
+  .back-btn:hover, .back-btn:focus-visible{
+    background: var(--rose-deep);
+    color:#fff;
+    outline:none;
+  }
+</style>
+</head>
+<body>
+
+  <a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+
+  <div class="header">
+    <div class="eyebrow">Weekly Beauty Industry Report</div>
+    <h1>週次美容業界動向レポート</h1>
+    <div class="sub">2026年11月17日 〜 11月25日 ｜ 全8件</div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>01｜ヘアカラー代は平均6,815円、都市間で2倍超の差 ｜</span>
+      <span>02｜タカラベルモント、顧客情報3万2419件が漏えい ｜</span>
+      <span>03｜厚労省、生衛組合の補助金事業に点検を要請 ｜</span>
+      <span>04｜ホットペッパーに「事前カウンセリング機能」 ｜</span>
+      <span>05｜「女性美容師のキャリアを応援する会」発足 ｜</span>
+      <span>06｜ミルボン「BEAUTY FEST 2026」、DA-LINK-は維駒氏が世界一 ｜</span>
+      <span>07｜東京ネイルエキスポ2026に約2万人 ｜</span>
+      <span>08｜「K-BEAUTY MASTERCLASS IN KOBE」始動 ｜</span>
+      <span>01｜ヘアカラー代は平均6,815円、都市間で2倍超の差 ｜</span>
+      <span>02｜タカラベルモント、顧客情報3万2419件が漏えい ｜</span>
+      <span>03｜厚労省、生衛組合の補助金事業に点検を要請 ｜</span>
+      <span>04｜ホットペッパーに「事前カウンセリング機能」 ｜</span>
+      <span>05｜「女性美容師のキャリアを応援する会」発足 ｜</span>
+      <span>06｜ミルボン「BEAUTY FEST 2026」、DA-LINK-は維駒氏が世界一 ｜</span>
+      <span>07｜東京ネイルエキスポ2026に約2万人 ｜</span>
+      <span>08｜「K-BEAUTY MASTERCLASS IN KOBE」始動 ｜</span>
+    </div>
+  </div>
+
+  <div class="slider-stage">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="cards" id="cards">
+
+      <div class="card active" data-index="0">
+        <div class="card-top">
+          <span class="tag">市場動向</span>
+          <span class="heat">🔥🔥🔥🔥</span>
+        </div>
+        <h2>10月の美容料金、ヘアカラー代は平均6,815円　最高の高知市と最低の甲府市で2倍超の差</h2>
+        <p class="summary">総務省が11月20日に公表した10月の小売物価統計調査で、県庁所在地47都市のヘアカラー代の平均は6,815円と前年同月より約2.0%上がった。最高は高知市の9,178円、最低は甲府市の4,445円で、2倍以上の開きがある。ヘアカット代の平均は4,441円（約1.6%上昇）で、最高は宇都宮市の5,603円。地域の相場を知ることは、自店の価格を見直す際の目安になる。</p>
+        <div class="meta"><span>出典：理美容ニュース（総務省 小売物価統計調査）</span><span>2026.11.22</span></div>
+        <div class="num">01</div>
+      </div>
+
+      <div class="card" data-index="1">
+        <div class="card-top">
+          <span class="tag">経営リスク</span>
+          <span class="heat">🔥🔥🔥🔥🔥</span>
+        </div>
+        <h2>タカラベルモント、委託先への不正アクセスで顧客情報3万2419件が漏えい</h2>
+        <p class="summary">タカラベルモントは11月19日、メール配信などを委託するプレイドの「KARTE」が第三者に不正アクセスされ、顧客情報が漏えいしたと発表した。対象は会員制通販「BEAUTY CITY」の16,408件と、サロン向け発注サイト「TB WEB ORDER」の16,011件で、氏名やメールアドレス、サロン名などが含まれる。カード情報やパスワードは対象外という。不審なメールへの注意が呼びかけられている。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.11.19</span></div>
+        <div class="num">02</div>
+      </div>
+
+      <div class="card" data-index="2">
+        <div class="card-top">
+          <span class="tag">制度</span>
+          <span class="heat">🔥🔥🔥🔥</span>
+        </div>
+        <h2>厚労省、生衛組合の国庫補助金事業に点検を要請　11月30日までに報告</h2>
+        <p class="summary">厚生労働省は11月9日付の通知で、生活衛生同業組合などに交付している国庫補助金について、一部で不適切な執行が見つかったとして、令和7・8年度の事業の点検を求めた。証拠書類の保管、実際に支出した経費の計上、適正な単価による計上の3点を確認し、11月30日までに報告する。不適切と判断されれば、交付取り消しや返還命令の可能性もあると伝えられている。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.11.19</span></div>
+        <div class="num">03</div>
+      </div>
+
+      <div class="card" data-index="3">
+        <div class="card-top">
+          <span class="tag">DX</span>
+          <span class="heat">🔥🔥🔥🔥</span>
+        </div>
+        <h2>ホットペッパービューティーに「事前カウンセリング機能」　紙のシート運用は88.4%</h2>
+        <p class="summary">リクルートは、来店前にスマートフォンなどでカウンセリングシートに回答できる機能を、ホットペッパービューティーで始めた。質問項目はサロンが設定でき、回答は「SALON BOARD」で予約情報と一緒に確認できる。同社の調べでは、カウンセリングシートを使うヘアサロンの88.4%がいまも紙で運用しているという。受付の手間を減らし、施術前の準備時間を確保しやすくなりそうだ。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.11.18</span></div>
+        <div class="num">04</div>
+      </div>
+
+      <div class="card" data-index="4">
+        <div class="card-top">
+          <span class="tag">人材</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>「女性美容師のキャリアを応援する会」発足　森腰菜々絵さん・郡司成江さんらが参画</h2>
+        <p class="summary">10月27日に渋谷で開かれたイベントで、女性美容師が身近な悩みを気軽に相談できる場をめざす会の発足が発表された。発起人はフレンドシップリング代表の板場宣幸氏で、カプログループの森腰菜々絵氏、ビューティアトリエグループの郡司成江氏らが加わる。まずは匿名で悩みを集めるオープンチャットを開き、2027年から本格運営する予定。男性も参加できる会にする考えだという。</p>
+        <div class="meta"><span>出典：ビュートピア</span><span>2026.11.20</span></div>
+        <div class="num">05</div>
+      </div>
+
+      <div class="card" data-index="5">
+        <div class="card-top">
+          <span class="tag">業界イベント</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>ミルボン「BEAUTY FEST 2026」に約3,000人　新コンテスト「DA-LINK-」は維駒氏が世界一</h2>
+        <p class="summary">ミルボンは11月17日、横浜アリーナで「MILBON BEAUTY FEST 2026」を開き、国内外から約3,000人が集まった。従来の国内・海外別のコンテストを刷新した「DA-LINK-」には世界11都市の予選に1,303人が参加し、高知県のUNiONに所属する維駒氏がグローバルグランプリに輝いた。美容知識を競う「KA」にも3,068人がエントリーし、技術と知識の両面で盛り上がった。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.11.20</span></div>
+        <div class="num">06</div>
+      </div>
+
+      <div class="card" data-index="6">
+        <div class="card-top">
+          <span class="tag">トレンド</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>東京ネイルエキスポ2026に約2万人　ネイルオブザイヤーには鳥谷敬さんら4人</h2>
+        <p class="summary">日本ネイリスト協会（JNA）は11月22・23日、東京ビッグサイトで「東京ネイルエキスポ2026」を開き、約2万人が来場した。世界・全日本のネイリスト選手権のほか、出展企業によるトレードショーやデモンストレーションが行われ、全プログラムはYouTubeでも配信された。「ネイルオブザイヤー2026」には鳥谷敬さん、神崎恵さんら4人が選ばれ、男性のネイル需要の広がりも印象づけた。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.11.23</span></div>
+        <div class="num">07</div>
+      </div>
+
+      <div class="card" data-index="7">
+        <div class="card-top">
+          <span class="tag">海外展開</span>
+          <span class="heat">🔥🔥</span>
+        </div>
+        <h2>韓国の大学と連携した美容教育「K-BEAUTY MASTERCLASS IN KOBE」が始動</h2>
+        <p class="summary">PLUSCは11月23日、韓国の圓光デジタル大学美容芸術学科と連携した教育プログラムを神戸で始めると発表した。韓国の大学講師や業界の専門家からメイクやヘアスタイリングを直接学ぶ4日間・全26時間の短期集中型で、修了者には同学科名義の修了証が授与される。美容学生や美容師、ヘアメイクなどが対象で、韓国美容の技術を国内で学べる機会として注目される。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.11.24</span></div>
+        <div class="num">08</div>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <div class="nav-btn" id="prevBtn">←</div>
+      <div class="dots" id="dots"></div>
+      <div class="nav-btn" id="nextBtn">→</div>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </div>
+
+  <div class="footer-note">
+    ※本レポートは公開情報をもとにした要約です。詳細は各出典元をご確認ください。<br>
+    次回は来週更新予定です。
+  </div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const dotsWrap = document.getElementById('dots');
+  const total = cards.length;
+  let current = 0;
+
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.addEventListener('click', ()=> goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  const dots = document.querySelectorAll('.dot');
+  const progressFill = document.getElementById('progressFill');
+  const counter = document.getElementById('counter');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function render(){
+    cards.forEach((c, i)=>{
+      c.classList.remove('active','prev');
+      if(i === current) c.classList.add('active');
+      else if(i < current) c.classList.add('prev');
+    });
+    dots.forEach((d,i)=> d.classList.toggle('active', i===current));
+    progressFill.style.width = ((current+1)/total*100) + '%';
+    counter.textContent = pad(current+1) + ' / ' + pad(total);
+  }
+
+  function goTo(i){
+    current = (i+total) % total;
+    render();
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', ()=> goTo(current+1));
+  document.getElementById('prevBtn').addEventListener('click', ()=> goTo(current-1));
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') goTo(current+1);
+    if(e.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  // touch swipe
+  let touchStartX = 0;
+  const stage = document.querySelector('.slider-stage');
+  stage.addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  stage.addEventListener('touchend', (e)=>{
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if(dx > 50) goTo(current-1);
+    if(dx < -50) goTo(current+1);
+  }, {passive:true});
+
+  render();
+</script>
+
+</body>
+</html>
