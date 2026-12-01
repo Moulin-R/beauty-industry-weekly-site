@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週次美容業界動向レポート ｜ 2026年12月1日号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose: #c98a9c;
+    --rose-deep: #a8617a;
+    --gold: #c9a86a;
+    --cream: #faf6f1;
+    --cream-deep: #f1e9e0;
+    --ink: #2e2622;
+    --ink-soft: #6b5d55;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    background: radial-gradient(circle at 20% 10%, #f7e9ec 0%, #f3ece3 45%, #ece2d6 100%);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--ink);
+    overflow-x:hidden;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 32px 16px 48px;
+  }
+
+  .header{
+    text-align:center;
+    max-width:720px;
+    margin-bottom: 28px;
+    opacity:0;
+    animation: fadeDown .8s ease forwards;
+  }
+  .header .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing: 0.35em;
+    font-size: 13px;
+    color: var(--rose-deep);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1{
+    font-family:'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 5vw, 40px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height:1.4;
+  }
+  .header .sub{
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  /* ticker */
+  .ticker-wrap{
+    width:100%;
+    max-width: 880px;
+    height: 56px;
+    overflow:hidden;
+    border-top: 1px solid rgba(169,97,122,0.25);
+    border-bottom: 1px solid rgba(169,97,122,0.25);
+    margin-bottom: 30px;
+    background: #f7eef0;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .ticker-track{
+    display:flex;
+    align-items:center;
+    height: 56px;
+    width: max-content;
+    white-space:nowrap;
+    animation: scrollTicker 50s linear infinite;
+    will-change: transform;
+  }
+  .ticker-track span{
+    flex: 0 0 auto;
+    display:block;
+    padding: 0 30px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--rose-deep);
+    white-space:nowrap;
+  }
+  @keyframes scrollTicker{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-50%); }
+  }
+
+  .slider-stage{
+    position:relative;
+    width:100%;
+    max-width: 620px;
+    perspective: 1400px;
+  }
+
+  .progress-track{
+    width:100%;
+    max-width: 620px;
+    height: 3px;
+    background: rgba(169,97,122,0.15);
+    border-radius: 4px;
+    margin-bottom: 22px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--gold), var(--rose-deep));
+    width: 12.5%;
+    transition: width .45s cubic-bezier(.65,0,.35,1);
+  }
+
+  .cards{
+    position:relative;
+    width:100%;
+    height: 480px;
+  }
+
+  .card{
+    position:absolute;
+    inset:0;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 22px;
+    box-shadow: 0 20px 50px -18px rgba(120,70,90,0.35), inset 0 1px 0 rgba(255,255,255,0.7);
+    padding: 34px 32px 28px;
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform: translateX(40px) scale(.97);
+    pointer-events:none;
+    transition: opacity .5s cubic-bezier(.65,0,.35,1), transform .5s cubic-bezier(.65,0,.35,1);
+  }
+  .card.active{
+    opacity:1;
+    transform: translateX(0) scale(1);
+    pointer-events:auto;
+  }
+  .card.prev{
+    opacity:0;
+    transform: translateX(-40px) scale(.97);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom: 18px;
+  }
+  .tag{
+    display:inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .heat{
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .card h2{
+    font-family:'Noto Serif JP', serif;
+    font-size: clamp(19px, 3.4vw, 24px);
+    line-height:1.55;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .card p.summary{
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    flex-grow:1;
+  }
+  .card .meta{
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(169,97,122,0.3);
+    display:flex;
+    justify-content:space-between;
+    font-size: 11.5px;
+    color: var(--rose-deep);
+    letter-spacing: 0.03em;
+  }
+  .card .num{
+    position:absolute;
+    bottom: 18px;
+    right: 26px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: rgba(169,97,122,0.1);
+    font-weight:600;
+    pointer-events:none;
+  }
+
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 22px;
+    margin-top: 26px;
+  }
+  .nav-btn{
+    width: 46px;
+    height:46px;
+    border-radius:50%;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    color: var(--rose-deep);
+    font-size: 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition: all .25s ease;
+  }
+  .nav-btn:hover{
+    background: var(--rose-deep);
+    color: #fff;
+    transform: scale(1.06);
+  }
+
+  .dots{
+    display:flex;
+    gap: 9px;
+  }
+  .dot{
+    width: 8px;
+    height:8px;
+    border-radius:50%;
+    background: rgba(169,97,122,0.25);
+    cursor:pointer;
+    transition: all .3s ease;
+  }
+  .dot.active{
+    background: var(--rose-deep);
+    width: 22px;
+    border-radius: 5px;
+  }
+
+  .counter{
+    margin-top: 14px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+  }
+
+  .footer-note{
+    margin-top: 34px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align:center;
+    max-width: 560px;
+    line-height: 1.8;
+    opacity: .75;
+  }
+
+  @keyframes fadeDown{
+    from{ opacity:0; transform: translateY(-14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px){
+    .cards{ height: 520px; }
+    .card{ padding: 26px 22px 22px; }
+    .ticker-wrap{ height: 50px; }
+    .ticker-track{ height: 50px; }
+    .ticker-track span{ padding: 0 20px; font-size: 13px; }
+  }
+  @media (max-width: 360px){
+    .cards{ height: 610px; }
+    .card p.summary{ font-size: 14px; }
+  }
+  .back-btn{
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom: 18px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    color: var(--rose-deep);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration:none;
+    transition: all .25s ease;
+  }
+  .back-btn:hover, .back-btn:focus-visible{
+    background: var(--rose-deep);
+    color:#fff;
+    outline:none;
+  }
+</style>
+</head>
+<body>
+
+  <a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+
+  <div class="header">
+    <div class="eyebrow">Weekly Beauty Industry Report</div>
+    <h1>週次美容業界動向レポート</h1>
+    <div class="sub">2026年11月25日 〜 12月1日 ｜ 全8件</div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>01｜美容業の値上げは3割強、利益増は12%どまり ｜</span>
+      <span>02｜ヘアケア市場は5,493億円、前年度比2.3%増 ｜</span>
+      <span>03｜ゼロゼロ融資後の倒産、10月は67件で今年最多 ｜</span>
+      <span>04｜伴走型支援の好事例、理容はMEO・SNS改善 ｜</span>
+      <span>05｜アイビューティー協会が認定制度を新設へ ｜</span>
+      <span>06｜シヤチハタ、転売対策の個体認証に参入 ｜</span>
+      <span>07｜JUHA JAPON FESTIVAL 2026に346人 ｜</span>
+      <span>08｜MTG、隈研吾氏設計「MTG PARK」を2027年春開業へ ｜</span>
+      <span>01｜美容業の値上げは3割強、利益増は12%どまり ｜</span>
+      <span>02｜ヘアケア市場は5,493億円、前年度比2.3%増 ｜</span>
+      <span>03｜ゼロゼロ融資後の倒産、10月は67件で今年最多 ｜</span>
+      <span>04｜伴走型支援の好事例、理容はMEO・SNS改善 ｜</span>
+      <span>05｜アイビューティー協会が認定制度を新設へ ｜</span>
+      <span>06｜シヤチハタ、転売対策の個体認証に参入 ｜</span>
+      <span>07｜JUHA JAPON FESTIVAL 2026に346人 ｜</span>
+      <span>08｜MTG、隈研吾氏設計「MTG PARK」を2027年春開業へ ｜</span>
+    </div>
+  </div>
+
+  <div class="slider-stage">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="cards" id="cards">
+
+      <div class="card active" data-index="0">
+        <div class="card-top">
+          <span class="tag">経営課題</span>
+          <span class="heat">🔥🔥🔥🔥🔥</span>
+        </div>
+        <h2>仕入れ値は上がっても値上げは慎重　美容業の3割強が価格を引き上げ、利益増は12%どまり</h2>
+        <p class="summary">日本政策金融公庫が11月27日に公表した特別調査で、仕入価格が上がったと答えた美容業は66.7%だった。販売価格を引き上げたのは32.7%で、生活衛生業全体の48.6%を大きく下回る。値上げした美容業のうち利益が増えたのは12.2%で、減った18.2%のほうが多かった。今後1年は価格を据え置くとする美容業が69.8%にのぼり、転嫁の難しさが続いている。</p>
+        <div class="meta"><span>出典：理美容ニュース（日本政策金融公庫）</span><span>2026.11.30</span></div>
+        <div class="num">01</div>
+      </div>
+
+      <div class="card" data-index="1">
+        <div class="card-top">
+          <span class="tag">市場動向</span>
+          <span class="heat">🔥🔥🔥🔥</span>
+        </div>
+        <h2>ヘアケア市場は5,493億円で前年度比2.3%増　サロン市場の縮小と対照的</h2>
+        <p class="summary">矢野経済研究所によると、2025年度のヘアケア市場は5,493億円で、前年度より2.3%伸び、4つの分野すべてが前年を上回った。ヘアケア剤は2,851億円、かつらや育毛などの毛髪業は1,318億円。理美容向けの業務用化粧品も1,617億円とわずかに増えている。サロンそのものの市場は縮小が続く一方、周辺のケア需要は底堅く、店販やケアメニューの伸びしろがうかがえる。</p>
+        <div class="meta"><span>出典：理美容ニュース（矢野経済研究所）</span><span>2026.11.27</span></div>
+        <div class="num">02</div>
+      </div>
+
+      <div class="card" data-index="2">
+        <div class="card-top">
+          <span class="tag">資金繰り</span>
+          <span class="heat">🔥🔥🔥🔥</span>
+        </div>
+        <h2>ゼロゼロ融資後の倒産、10月は67件で今年最多　返済と物価高が重荷に</h2>
+        <p class="summary">コロナ禍の実質無利子・無担保融資、いわゆるゼロゼロ融資を受けた企業の倒産が、10月に67件と今年最多になったと帝国データバンクの集計をもとに伝えられている。据え置き期間が終わって返済が本格化したところに、物価高が重なっているためだ。記事は、返済が苦しくなる前に金融機関や日本公庫へ相談し、借り換えで月々の負担を抑える方法も検討するよう勧めている。</p>
+        <div class="meta"><span>出典：ビュートピア（帝国データバンク集計）</span><span>2026.11.27</span></div>
+        <div class="num">03</div>
+      </div>
+
+      <div class="card" data-index="3">
+        <div class="card-top">
+          <span class="tag">SNS集客</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>国の伴走型支援で成果　理容室はMEO・SNS改善、美容室は事業の再構築</h2>
+        <p class="summary">全国生活衛生営業指導センターが、令和7年度の伴走型支援事業の好事例10件をまとめた。理容業では三重県の店がGoogleマップでの表示対策（MEO）とSNSの見直しに取り組み、美容業では福岡県の店が事業の柱を立て直した。どちらも従業者1〜2人の小さな店だ。国の補助金で運営される事業で、生活衛生関係の事業者なら誰でも相談できる。</p>
+        <div class="meta"><span>出典：理美容ニュース（全国生活衛生営業指導センター）</span><span>2026.11.25</span></div>
+        <div class="num">04</div>
+      </div>
+
+      <div class="card" data-index="4">
+        <div class="card-top">
+          <span class="tag">制度</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>アイビューティー協会が認定制度を新設へ　加盟サロンは500店舗を突破</h2>
+        <p class="summary">アイビューティー協会は11月25日、就職先選びの目安になる「優良サロン認定制度」と、知識と技術の習得を証明する「IBA認定制度」を2027年から始めると発表した。美容学校とも連携し、IBA認定は2027年度に試験導入、2029年度からの全国展開をめざす。会員は個人262名・法人62社で、加盟サロンは500店舗を超えた。アイリストの育成と定着につながる取り組みとして注目される。</p>
+        <div class="meta"><span>出典：ビュートピア</span><span>2026.11.25</span></div>
+        <div class="num">05</div>
+      </div>
+
+      <div class="card" data-index="5">
+        <div class="card-top">
+          <span class="tag">新技術</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>シヤチハタ、見えない個体認証で美容商材の転売対策に参入</h2>
+        <p class="summary">シヤチハタは、印刷やシールを足さずに商品1つずつを見分けられる認証技術「Shachihata Stealth Tag」を、美容・化粧品業界の転売や横流し対策に使う取り組みを進めている。認証の場所が外から分かりにくく、コピーや改ざんがしにくいのが特徴だ。流通経路をたどって、不正が起きている経路や地域を特定できるという。サロン専売品のブランド価値を守る手段として期待される。</p>
+        <div class="meta"><span>出典：ビュートピア</span><span>2026.11.27</span></div>
+        <div class="num">06</div>
+      </div>
+
+      <div class="card" data-index="6">
+        <div class="card-top">
+          <span class="tag">業界イベント</span>
+          <span class="heat">🔥🔥</span>
+        </div>
+        <h2>「JUHA JAPON FESTIVAL 2026」に346人　総合チャンピオンは東野公祐選手</h2>
+        <p class="summary">かながわ理容美容協同組合は11月17日、横浜大さん橋ホールで「JUHA JAPON FESTIVAL 2026」を開いた。ワインディングやアップスタイル、ネイルアート、まつげエクステ、ファッションなど11競技に346人が出場し、技術を競った。総合部門では東野公祐選手が総合チャンピオンに輝いた。地域の組合が主催する大会として規模が大きく、若手の成長の場になっている。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.11.25</span></div>
+        <div class="num">07</div>
+      </div>
+
+      <div class="card" data-index="7">
+        <div class="card-top">
+          <span class="tag">企業動向</span>
+          <span class="heat">🔥🔥</span>
+        </div>
+        <h2>MTG、隈研吾氏設計の新拠点「MTG PARK」を2027年春に開業へ</h2>
+        <p class="summary">ReFaなどを手がけるMTGは、名古屋市熱田区に建設中の新拠点「MTG PARK」の完成予想図を公開した。設計・監修は隈研吾建築都市設計事務所で、鉄骨6階建て、延べ床面積は約1万4,906㎡。新本社と研究開発センターに加え、ブランドを体験できるミュージアムやカフェ、レストランも入る。竣工は2027年1月、開業は同年春の予定だ。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.11.25</span></div>
+        <div class="num">08</div>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <div class="nav-btn" id="prevBtn">←</div>
+      <div class="dots" id="dots"></div>
+      <div class="nav-btn" id="nextBtn">→</div>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </div>
+
+  <div class="footer-note">
+    ※本レポートは公開情報をもとにした要約です。詳細は各出典元をご確認ください。<br>
+    次回は来週更新予定です。
+  </div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const dotsWrap = document.getElementById('dots');
+  const total = cards.length;
+  let current = 0;
+
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.addEventListener('click', ()=> goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  const dots = document.querySelectorAll('.dot');
+  const progressFill = document.getElementById('progressFill');
+  const counter = document.getElementById('counter');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function render(){
+    cards.forEach((c, i)=>{
+      c.classList.remove('active','prev');
+      if(i === current) c.classList.add('active');
+      else if(i < current) c.classList.add('prev');
+    });
+    dots.forEach((d,i)=> d.classList.toggle('active', i===current));
+    progressFill.style.width = ((current+1)/total*100) + '%';
+    counter.textContent = pad(current+1) + ' / ' + pad(total);
+  }
+
+  function goTo(i){
+    current = (i+total) % total;
+    render();
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', ()=> goTo(current+1));
+  document.getElementById('prevBtn').addEventListener('click', ()=> goTo(current-1));
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') goTo(current+1);
+    if(e.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  // touch swipe
+  let touchStartX = 0;
+  const stage = document.querySelector('.slider-stage');
+  stage.addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  stage.addEventListener('touchend', (e)=>{
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if(dx > 50) goTo(current-1);
+    if(dx < -50) goTo(current+1);
+  }, {passive:true});
+
+  render();
+</script>
+
+</body>
+</html>
