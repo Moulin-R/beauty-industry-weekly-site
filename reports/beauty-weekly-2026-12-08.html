@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週次美容業界動向レポート ｜ 2026年12月8日号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose: #c98a9c;
+    --rose-deep: #a8617a;
+    --gold: #c9a86a;
+    --cream: #faf6f1;
+    --cream-deep: #f1e9e0;
+    --ink: #2e2622;
+    --ink-soft: #6b5d55;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    background: radial-gradient(circle at 20% 10%, #f7e9ec 0%, #f3ece3 45%, #ece2d6 100%);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--ink);
+    overflow-x:hidden;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 32px 16px 48px;
+  }
+
+
+  .back-btn{
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin: 0 0 22px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--rose-deep);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration:none;
+    flex-shrink:0;
+    transition: background .25s ease, color .25s ease;
+  }
+  .back-btn:hover, .back-btn:focus-visible{ background: var(--rose-deep); color:#fff; outline:none; }
+
+  .header{
+    text-align:center;
+    max-width:720px;
+    margin-bottom: 28px;
+    opacity:0;
+    animation: fadeDown .8s ease forwards;
+  }
+  .header .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing: 0.35em;
+    font-size: 13px;
+    color: var(--rose-deep);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1{
+    font-family:'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 5vw, 40px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height:1.4;
+  }
+  .header .sub{
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  /* ticker */
+  .ticker-wrap{
+    width:100%;
+    max-width: 880px;
+    height: 56px;
+    overflow:hidden;
+    border-top: 1px solid rgba(169,97,122,0.25);
+    border-bottom: 1px solid rgba(169,97,122,0.25);
+    margin-bottom: 30px;
+    background: #f7eef0;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .ticker-track{
+    display:flex;
+    align-items:center;
+    height: 56px;
+    width: max-content;
+    white-space:nowrap;
+    animation: scrollTicker 50s linear infinite;
+    will-change: transform;
+  }
+  .ticker-track span{
+    flex: 0 0 auto;
+    display:block;
+    padding: 0 30px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--rose-deep);
+    white-space:nowrap;
+  }
+  @keyframes scrollTicker{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-50%); }
+  }
+
+  .slider-stage{
+    position:relative;
+    width:100%;
+    max-width: 620px;
+    perspective: 1400px;
+  }
+
+  .progress-track{
+    width:100%;
+    max-width: 620px;
+    height: 3px;
+    background: rgba(169,97,122,0.15);
+    border-radius: 4px;
+    margin-bottom: 22px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--gold), var(--rose-deep));
+    width: 12.5%;
+    transition: width .45s cubic-bezier(.65,0,.35,1);
+  }
+
+  .cards{
+    position:relative;
+    width:100%;
+    height: 480px;
+  }
+
+  .card{
+    position:absolute;
+    inset:0;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 22px;
+    box-shadow: 0 20px 50px -18px rgba(120,70,90,0.35), inset 0 1px 0 rgba(255,255,255,0.7);
+    padding: 34px 32px 28px;
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform: translateX(40px) scale(.97);
+    pointer-events:none;
+    transition: opacity .5s cubic-bezier(.65,0,.35,1), transform .5s cubic-bezier(.65,0,.35,1);
+  }
+  .card.active{
+    opacity:1;
+    transform: translateX(0) scale(1);
+    pointer-events:auto;
+  }
+  .card.prev{
+    opacity:0;
+    transform: translateX(-40px) scale(.97);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom: 18px;
+  }
+  .tag{
+    display:inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .heat{
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .card h2{
+    font-family:'Noto Serif JP', serif;
+    font-size: clamp(19px, 3.4vw, 24px);
+    line-height:1.55;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .card p.summary{
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    flex-grow:1;
+  }
+  .card .meta{
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(169,97,122,0.3);
+    display:flex;
+    justify-content:space-between;
+    font-size: 11.5px;
+    color: var(--rose-deep);
+    letter-spacing: 0.03em;
+  }
+  .card .num{
+    position:absolute;
+    bottom: 18px;
+    right: 26px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: rgba(169,97,122,0.1);
+    font-weight:600;
+    pointer-events:none;
+  }
+
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 22px;
+    margin-top: 26px;
+  }
+  .nav-btn{
+    width: 46px;
+    height:46px;
+    border-radius:50%;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    color: var(--rose-deep);
+    font-size: 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition: all .25s ease;
+  }
+  .nav-btn:hover{
+    background: var(--rose-deep);
+    color: #fff;
+    transform: scale(1.06);
+  }
+
+  .dots{
+    display:flex;
+    gap: 9px;
+  }
+  .dot{
+    width: 8px;
+    height:8px;
+    border-radius:50%;
+    background: rgba(169,97,122,0.25);
+    cursor:pointer;
+    transition: all .3s ease;
+  }
+  .dot.active{
+    background: var(--rose-deep);
+    width: 22px;
+    border-radius: 5px;
+  }
+
+  .counter{
+    margin-top: 14px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+  }
+
+  .footer-note{
+    margin-top: 34px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align:center;
+    max-width: 560px;
+    line-height: 1.8;
+    opacity: .75;
+  }
+
+  @keyframes fadeDown{
+    from{ opacity:0; transform: translateY(-14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px){
+    .cards{ height: 520px; }
+    .card{ padding: 26px 22px 22px; }
+    .ticker-wrap{ height: 50px; }
+    .ticker-track{ height: 50px; }
+    .ticker-track span{ padding: 0 20px; font-size: 13px; }
+  }
+  @media (max-width: 400px){ .cards{ height: 570px; } }
+  @media (max-width: 350px){ .cards{ height: 660px; } }
+</style>
+</head>
+<body>
+  <a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+
+  <div class="header">
+    <div class="eyebrow">Weekly Beauty Industry Report</div>
+    <h1>週次美容業界動向レポート</h1>
+    <div class="sub">2026年12月1日 〜 12月8日 ｜ 全8件</div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>01｜美容師国家試験の実技、2029年2月から「セッティング」に刷新 ｜</span>
+      <span>02｜群馬の美容室運営会社BIG WONDERが破産、負債約2億円 ｜</span>
+      <span>03｜カミカリスマ2027、3つ星美容師14名が決定 ｜</span>
+      <span>04｜サロン向けカスハラ対策支援「スマイルサロンプラス」が始動 ｜</span>
+      <span>05｜Pinterest美容トレンド、「モカ バレイヤージュ」検索が949%増 ｜</span>
+      <span>06｜美容家電ギフト、「もらって嬉しい」7割超も贈る人は1割未満 ｜</span>
+      <span>07｜タカラベルモント、理美容の洗髪技術を介護・医療の現場へ ｜</span>
+      <span>08｜フィヨーレ、台湾でアジアの美容師が競う技術大会を開催 ｜</span>
+      <span>01｜美容師国家試験の実技、2029年2月から「セッティング」に刷新 ｜</span>
+      <span>02｜群馬の美容室運営会社BIG WONDERが破産、負債約2億円 ｜</span>
+      <span>03｜カミカリスマ2027、3つ星美容師14名が決定 ｜</span>
+      <span>04｜サロン向けカスハラ対策支援「スマイルサロンプラス」が始動 ｜</span>
+      <span>05｜Pinterest美容トレンド、「モカ バレイヤージュ」検索が949%増 ｜</span>
+      <span>06｜美容家電ギフト、「もらって嬉しい」7割超も贈る人は1割未満 ｜</span>
+      <span>07｜タカラベルモント、理美容の洗髪技術を介護・医療の現場へ ｜</span>
+      <span>08｜フィヨーレ、台湾でアジアの美容師が競う技術大会を開催 ｜</span>
+    </div>
+  </div>
+
+  <div class="slider-stage">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="cards" id="cards">
+
+      <div class="card active" data-index="0">
+        <div class="card-top">
+          <span class="tag">法改正・制度</span>
+          <span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span>
+        </div>
+        <h2>美容師国家試験の実技、2029年2月から「セッティング」に刷新</h2>
+        <p class="summary">理容師美容師試験研修センターが、実技試験の見直しに関する検討結果報告書を公表した。2029年2月の試験から、第二課題の「オールウェーブセッティング」を、フィンガーウェーブとピンカールを組み合わせた「セッティング」に置き換える。第二課題はワインディングとの抽選制で、後頭部にボリュームを出した巻き髪など仕上がりも変わる。ヘアカラーの導入は見送られた。2026年度中に養成施設向けの説明会が予定されており、新人教育の計画にも関わってきそうだ。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.12.03</span></div>
+        <div class="num">01</div>
+      </div>
+
+      <div class="card" data-index="1">
+        <div class="card-top">
+          <span class="tag">経営課題</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>群馬の美容室運営会社BIG WONDERが破産、負債約2億円</h2>
+        <p class="summary">前橋・高崎・伊勢崎で美容室5店舗を展開していた群馬県高崎市のBIG WONDER（旧emusalon、2002年創業）が、11月11日に破産手続きの開始決定を受けたと報じられた。負債は約2億円。スタッフ美容師の独立に伴う客数減で債務超過が続き、6月末までに事業を停止していた。売上は約3億円から約2.7億円へ減少。3店舗は別会社へ譲渡され、営業を続けている。人材の流出が経営を直撃した例として、他人事ではない内容だ。</p>
+        <div class="meta"><span>出典：理美容ニュース（帝国データバンク情報）</span><span>2026.12.05</span></div>
+        <div class="num">02</div>
+      </div>
+
+      <div class="card" data-index="2">
+        <div class="card-top">
+          <span class="tag">業界イベント</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>カミカリスマ2027、3つ星美容師14名が決定</h2>
+        <p class="summary">12月1日、東京・日比谷の帝国ホテルでヘアサロン格付け「KAMI CHARISMA 2027」の授賞式が開かれ、カット部門の3つ星に14名が選ばれた。8回目となる今回は、PEEK-A-BOOの堀内邦雄氏とSHACHUのみやちのりよし氏が初めて3つ星を獲得し、MINXの岡村享央氏が2つ星から返り咲いた。一方、初回から3つ星を続けていた宮村浩気氏は今回選ばれず、顔ぶれの入れ替わりも話題を集めている。</p>
+        <div class="meta"><span>出典：ビュートピア</span><span>2026.12.01</span></div>
+        <div class="num">03</div>
+      </div>
+
+      <div class="card" data-index="3">
+        <div class="card-top">
+          <span class="tag">カスハラ対策</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>サロン向けカスハラ対策支援「スマイルサロンプラス」が始動</h2>
+        <p class="summary">一般社団法人エシカルビューティーEReAが12月1日、美容サロン専用のカスタマーハラスメント対策サービスを始めた。無料のオンラインセミナー、自店の対応ルールを作るワークショップ、マニュアル・eラーニング・相談窓口がそろう月額支援の3段階で、料金は1店舗月額1,000円（税別）から。所定の要件を満たすと「カスハラ防止認定サロン」に認定される。対策の義務化が進むなか、小規模店でも体制を整えやすくなる。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.12.02</span></div>
+        <div class="num">04</div>
+      </div>
+
+      <div class="card" data-index="4">
+        <div class="card-top">
+          <span class="tag">トレンド</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>Pinterest美容トレンド、「モカ バレイヤージュ」検索が949%増</h2>
+        <p class="summary">Pinterestが発表した美容トレンドで、ヘア分野では「モカ バレイヤージュ」の検索数が949%、「ソフト コッパー ブロンド」が845%、「ロングレイヤーボブ」が622%伸びた。深みのあるコッパーやモカ、チェリーコーク系の色味、ピンクを差し込むデザインカラーも人気だという。ネイルではキャラメル系のヌーディーカラーが943%増。SNSで保存されるスタイルは来店時のオーダーにつながりやすく、冬のカラー提案の参考になる。</p>
+        <div class="meta"><span>出典：WWDJAPAN</span><span>2026.12.05</span></div>
+        <div class="num">05</div>
+      </div>
+
+      <div class="card" data-index="5">
+        <div class="card-top">
+          <span class="tag">市場動向</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>美容家電ギフト、「もらって嬉しい」7割超も贈る人は1割未満</h2>
+        <p class="summary">ReFa（MTG）が20〜50代の男女1,000人に行った冬のギフト調査で、ドライヤーやヘアアイロンなどの美容家電をもらうと嬉しい人が71.3%（20代は82.0%）にのぼった。一方、普段から美容家電を贈る人は7.8%にとどまり、欲しい物と実際の贈り物に大きな差がある。自分では買わない品が喜ばれる傾向も強い。メーカーによる調査である点には注意が必要だが、年末はサロン取り扱いの美容家電をギフトとして提案する好機といえる。</p>
+        <div class="meta"><span>出典：理美容ニュース（ReFa調査）</span><span>2026.12.03</span></div>
+        <div class="num">06</div>
+      </div>
+
+      <div class="card" data-index="6">
+        <div class="card-top">
+          <span class="tag">新技術・展開</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>タカラベルモント、理美容の洗髪技術を介護・医療の現場へ</h2>
+        <p class="summary">タカラベルモントが12月1日、理美容室向けに培ってきた製品と技術を応用し、介護・医療市場向けに洗髪関連の4製品を発売した。自動洗髪機「アクアポッド」、専用美容液「クレンズセラム」、ドライマシン「ケアドライ」、電動シャンプーチェア「アフレットⅡ」の4つで、介助する側の負担を減らしながら、利用者の快適さも高めることを狙う。高齢化が進むなか、サロンで磨かれたシャンプー技術が福祉の分野でも価値を持つことを示す動きだ。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.12.02</span></div>
+        <div class="num">07</div>
+      </div>
+
+      <div class="card" data-index="7">
+        <div class="card-top">
+          <span class="tag">海外展開</span>
+          <span class="heat" aria-label="熱度2">🔥🔥</span>
+        </div>
+        <h2>フィヨーレ、台湾でアジアの美容師が競う技術大会を開催</h2>
+        <p class="summary">フィヨーレコスメティクスが海外の販売代理店と組み、12月2日に台湾の「Zepp New Taipei」で「Blooming Competition 2026」を開いた。台湾、マレーシア、タイ、韓国の4つの国・地域のサロンが参加し、技術を競い合った。入賞者には賞金に加えて、2027年秋に予定する同社20周年イベントへの招待を兼ねた日本への往復航空券が贈られる。日本の業務用ブランドが、アジアの美容師とのつながりづくりに力を入れている動きとして注目したい。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.12.03</span></div>
+        <div class="num">08</div>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <div class="nav-btn" id="prevBtn">←</div>
+      <div class="dots" id="dots"></div>
+      <div class="nav-btn" id="nextBtn">→</div>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </div>
+
+  <div class="footer-note">
+    ※本レポートは公開情報をもとにした要約です。詳細は各出典元をご確認ください。<br>
+    次回は来週更新予定です。
+  </div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const dotsWrap = document.getElementById('dots');
+  const total = cards.length;
+  let current = 0;
+
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.addEventListener('click', ()=> goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  const dots = document.querySelectorAll('.dot');
+  const progressFill = document.getElementById('progressFill');
+  const counter = document.getElementById('counter');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function render(){
+    cards.forEach((c, i)=>{
+      c.classList.remove('active','prev');
+      if(i === current) c.classList.add('active');
+      else if(i < current) c.classList.add('prev');
+    });
+    dots.forEach((d,i)=> d.classList.toggle('active', i===current));
+    progressFill.style.width = ((current+1)/total*100) + '%';
+    counter.textContent = pad(current+1) + ' / ' + pad(total);
+  }
+
+  function goTo(i){
+    current = (i+total) % total;
+    render();
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', ()=> goTo(current+1));
+  document.getElementById('prevBtn').addEventListener('click', ()=> goTo(current-1));
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') goTo(current+1);
+    if(e.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  // touch swipe
+  let touchStartX = 0;
+  const stage = document.querySelector('.slider-stage');
+  stage.addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  stage.addEventListener('touchend', (e)=>{
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if(dx > 50) goTo(current-1);
+    if(dx < -50) goTo(current+1);
+  }, {passive:true});
+
+  render();
+</script>
+
+</body>
+</html>
