@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週次美容業界動向レポート ｜ 2026年12月15日号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose: #c98a9c;
+    --rose-deep: #a8617a;
+    --gold: #c9a86a;
+    --cream: #faf6f1;
+    --cream-deep: #f1e9e0;
+    --ink: #2e2622;
+    --ink-soft: #6b5d55;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    background: radial-gradient(circle at 20% 10%, #f7e9ec 0%, #f3ece3 45%, #ece2d6 100%);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--ink);
+    overflow-x:hidden;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 32px 16px 48px;
+  }
+
+  .back-btn{
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom: 22px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(169,97,122,0.35);
+    color: var(--rose-deep);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration:none;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all .25s ease;
+  }
+  .back-btn:hover, .back-btn:focus-visible{
+    background: var(--rose-deep);
+    color:#fff;
+    outline:none;
+  }
+
+  .header{
+    text-align:center;
+    max-width:720px;
+    margin-bottom: 28px;
+    opacity:0;
+    animation: fadeDown .8s ease forwards;
+  }
+  .header .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing: 0.35em;
+    font-size: 13px;
+    color: var(--rose-deep);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1{
+    font-family:'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 5vw, 40px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height:1.4;
+  }
+  .header .sub{
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  /* ticker */
+  .ticker-wrap{
+    width:100%;
+    max-width: 880px;
+    height: 56px;
+    overflow:hidden;
+    border-top: 1px solid rgba(169,97,122,0.25);
+    border-bottom: 1px solid rgba(169,97,122,0.25);
+    margin-bottom: 30px;
+    background: #f7eef0;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .ticker-track{
+    display:flex;
+    align-items:center;
+    height: 56px;
+    width: max-content;
+    white-space:nowrap;
+    animation: scrollTicker 60s linear infinite;
+    will-change: transform;
+  }
+  .ticker-track span{
+    flex: 0 0 auto;
+    display:block;
+    padding: 0 30px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--rose-deep);
+    white-space:nowrap;
+  }
+  @keyframes scrollTicker{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-50%); }
+  }
+
+  .slider-stage{
+    position:relative;
+    width:100%;
+    max-width: 620px;
+    perspective: 1400px;
+  }
+
+  .progress-track{
+    width:100%;
+    max-width: 620px;
+    height: 3px;
+    background: rgba(169,97,122,0.15);
+    border-radius: 4px;
+    margin-bottom: 22px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--gold), var(--rose-deep));
+    width: 12.5%;
+    transition: width .45s cubic-bezier(.65,0,.35,1);
+  }
+
+  .cards{
+    position:relative;
+    width:100%;
+    height: 520px;
+  }
+
+  .card{
+    position:absolute;
+    inset:0;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 22px;
+    box-shadow: 0 20px 50px -18px rgba(120,70,90,0.35), inset 0 1px 0 rgba(255,255,255,0.7);
+    padding: 34px 32px 28px;
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform: translateX(40px) scale(.97);
+    pointer-events:none;
+    transition: opacity .5s cubic-bezier(.65,0,.35,1), transform .5s cubic-bezier(.65,0,.35,1);
+  }
+  .card.active{
+    opacity:1;
+    transform: translateX(0) scale(1);
+    pointer-events:auto;
+  }
+  .card.prev{
+    opacity:0;
+    transform: translateX(-40px) scale(.97);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom: 18px;
+  }
+  .tag{
+    display:inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .heat{
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .card h2{
+    font-family:'Noto Serif JP', serif;
+    font-size: clamp(19px, 3.4vw, 24px);
+    line-height:1.55;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .card p.summary{
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    flex-grow:1;
+  }
+  .card .meta{
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(169,97,122,0.3);
+    display:flex;
+    justify-content:space-between;
+    font-size: 11.5px;
+    color: var(--rose-deep);
+    letter-spacing: 0.03em;
+  }
+  .card .num{
+    position:absolute;
+    bottom: 18px;
+    right: 26px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: rgba(169,97,122,0.1);
+    font-weight:600;
+    pointer-events:none;
+  }
+
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 22px;
+    margin-top: 26px;
+  }
+  .nav-btn{
+    width: 46px;
+    height:46px;
+    border-radius:50%;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    color: var(--rose-deep);
+    font-size: 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition: all .25s ease;
+  }
+  .nav-btn:hover{
+    background: var(--rose-deep);
+    color: #fff;
+    transform: scale(1.06);
+  }
+
+  .dots{
+    display:flex;
+    gap: 9px;
+  }
+  .dot{
+    width: 8px;
+    height:8px;
+    border-radius:50%;
+    background: rgba(169,97,122,0.25);
+    cursor:pointer;
+    transition: all .3s ease;
+  }
+  .dot.active{
+    background: var(--rose-deep);
+    width: 22px;
+    border-radius: 5px;
+  }
+
+  .counter{
+    margin-top: 14px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+  }
+
+  .footer-note{
+    margin-top: 34px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align:center;
+    max-width: 560px;
+    line-height: 1.8;
+    opacity: .75;
+  }
+
+  @keyframes fadeDown{
+    from{ opacity:0; transform: translateY(-14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px){
+    .cards{ height: 640px; }
+    .card{ padding: 26px 22px 22px; }
+    .ticker-wrap{ height: 50px; }
+    .ticker-track{ height: 50px; }
+    .ticker-track span{ padding: 0 20px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+  <a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+
+  <div class="header">
+    <div class="eyebrow">Weekly Beauty Industry Report</div>
+    <h1>週次美容業界動向レポート</h1>
+    <div class="sub">2026年12月7日 〜 12月15日 ｜ 全8件</div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>01｜理美容所の新規開業が2年連続で減少、4〜6月は1,497件 ｜</span>
+      <span>02｜10月の家計調査、理美容関連の支出は伸び悩み ｜</span>
+      <span>03｜ビューティガレージで不正アクセス、顧客情報77万件超が流出 ｜</span>
+      <span>04｜理容科・美容科の新卒離職率、他の学歴と比べて突出せず ｜</span>
+      <span>05｜第64回技能五輪全国大会、美容は加藤夏椿選手、理容は吉田旭寿選手が金賞 ｜</span>
+      <span>06｜THE SALONSが美容業界特化の「ザサロンズ不動産」を設立 ｜</span>
+      <span>07｜Pinterestが2027年の流行予測、ヘアは「モスグリーン」検索が235%増 ｜</span>
+      <span>08｜丸紅が米ヘアケアブランド「Kitsch」を子会社化 ｜</span>
+      <span>01｜理美容所の新規開業が2年連続で減少、4〜6月は1,497件 ｜</span>
+      <span>02｜10月の家計調査、理美容関連の支出は伸び悩み ｜</span>
+      <span>03｜ビューティガレージで不正アクセス、顧客情報77万件超が流出 ｜</span>
+      <span>04｜理容科・美容科の新卒離職率、他の学歴と比べて突出せず ｜</span>
+      <span>05｜第64回技能五輪全国大会、美容は加藤夏椿選手、理容は吉田旭寿選手が金賞 ｜</span>
+      <span>06｜THE SALONSが美容業界特化の「ザサロンズ不動産」を設立 ｜</span>
+      <span>07｜Pinterestが2027年の流行予測、ヘアは「モスグリーン」検索が235%増 ｜</span>
+      <span>08｜丸紅が米ヘアケアブランド「Kitsch」を子会社化 ｜</span>
+    </div>
+  </div>
+
+  <div class="slider-stage">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="cards" id="cards">
+
+      <div class="card active" data-index="0">
+        <div class="card-top">
+          <span class="tag">経営課題</span>
+          <span class="heat">🔥🔥🔥🔥</span>
+        </div>
+        <h2>理美容所の新規開業が2年連続で減少、4〜6月は1,497件</h2>
+        <p class="summary">Review社の集計によると、2026年4〜6月に開業した理容所・美容所は1,497件で、同じ時期の比較で2024年の1,638件、2025年の1,613件から2年続けて減った。一方で、47都道府県のうち23都道府県では前年同期を上回っており、地域によって勢いに差がある。開業ペースが落ち着く局面は、既存店にとって人材確保や商圏の見直しを進める好機ともいえる。</p>
+        <div class="meta"><span>出典：理美容ニュース（Review社調査）</span><span>2026.12.10</span></div>
+        <div class="num">01</div>
+      </div>
+
+      <div class="card" data-index="1">
+        <div class="card-top">
+          <span class="tag">市場動向</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>10月の家計調査、理美容関連の支出は伸び悩み</h2>
+        <p class="summary">総務省が12月8日に公表した2026年10月の家計調査では、実質消費支出が前年同月比1.3%減となり、11カ月連続のマイナスとなった。理美容関連では、前月と比べてカット代が減った一方、理髪料とパーマネント代は増えたと報じられている。家計の節約志向が続くなか、来店頻度を保つための次回予約の提案や、メニューごとの価値の伝え方が引き続き重要になりそうだ。</p>
+        <div class="meta"><span>出典：理美容ニュース（総務省 家計調査）</span><span>2026.12.09</span></div>
+        <div class="num">02</div>
+      </div>
+
+      <div class="card" data-index="2">
+        <div class="card-top">
+          <span class="tag">情報管理</span>
+          <span class="heat">🔥🔥🔥🔥🔥</span>
+        </div>
+        <h2>ビューティガレージで不正アクセス、顧客情報77万件超が流出</h2>
+        <p class="summary">理美容機器の通販大手ビューティガレージは、2026年10月10〜12日にかけて不正アクセスを受け、顧客情報77万5,725件が流出したと公表した。決済に関する情報は含まれないとしている。同社は同時期に、上期の売上高が前年同期比11.3%増の204億円台、経常利益が67.3%増だったことも発表した。サロン側も、取引先からの注意喚起メールや不審な連絡に備えておきたい。</p>
+        <div class="meta"><span>出典：理美容ニュース／ビュートピア</span><span>2026.12.09</span></div>
+        <div class="num">03</div>
+      </div>
+
+      <div class="card" data-index="3">
+        <div class="card-top">
+          <span class="tag">人材育成</span>
+          <span class="heat">🔥🔥🔥🔥</span>
+        </div>
+        <h2>理容科・美容科の新卒離職率、他の学歴と比べて突出せず</h2>
+        <p class="summary">日本理容美容教育センターが社員校219校の回答をもとにまとめた調査で、卒業から1年時点の離職率は理容科が13.8%、美容科が17.7%だった。他の学歴の若手と比べて特に高いわけではないという結果で、「美容師はすぐ辞める」というイメージとは異なる実態が示された。採用後1年目の教育体制や面談の仕組みを整えることが、定着率をさらに高める鍵になりそうだ。</p>
+        <div class="meta"><span>出典：理美容ニュース（日本理容美容教育センター）</span><span>2026.12.08</span></div>
+        <div class="num">04</div>
+      </div>
+
+      <div class="card" data-index="4">
+        <div class="card-top">
+          <span class="tag">業界イベント</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>第64回技能五輪全国大会、美容は加藤夏椿選手、理容は吉田旭寿選手が金賞</h2>
+        <p class="summary">12月4〜6日に開かれた第64回技能五輪全国大会には全職種で991人が出場した。美容職種では大阪府の加藤夏椿選手、理容職種では福岡県の吉田旭寿選手が金賞に輝いた。同時期に愛知県で行われた全国障害者技能競技大会（アビリンピック）のネイル施術部門では坂根友美選手が金賞を受賞。次回の技能五輪は2027年11月に愛知県で開催予定とされている。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.12.08</span></div>
+        <div class="num">05</div>
+      </div>
+
+      <div class="card" data-index="5">
+        <div class="card-top">
+          <span class="tag">開業支援</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>THE SALONSが美容業界特化の「ザサロンズ不動産」を設立</h2>
+        <p class="summary">シェアサロン事業などを手がけるThe Salons Japanが、不動産子会社「ザサロンズ不動産株式会社」を立ち上げた。美容師免許を持つスタッフや宅地建物取引士らが、独立を目指す美容師の物件探しから、開業後の経営面までを一貫して支える体制をつくるという。居抜き物件の選び方や賃料交渉など、開業時のつまずきやすい部分を専門家がサポートする動きとして注目される。</p>
+        <div class="meta"><span>出典：理美容ニュース／ビュートピア</span><span>2026.12.07</span></div>
+        <div class="num">06</div>
+      </div>
+
+      <div class="card" data-index="6">
+        <div class="card-top">
+          <span class="tag">SNSトレンド</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>Pinterestが2027年の流行予測、ヘアは「モスグリーン」検索が235%増</h2>
+        <p class="summary">Pinterestが毎年発表する流行予測「Pinterest Predicts 2027」で、苔や森をイメージしたグリーン系の美容トレンド「Moss Boss」が挙がり、モスグリーンの髪の検索が235%増えたと紹介された。ほかにも妖精風のキラキラメイクや、未来的なメイクにグランジ感を合わせたスタイルが注目株とされる。来春以降のデザインカラーやSNS投稿のテーマを考えるヒントになりそうだ。</p>
+        <div class="meta"><span>出典：NationalWorld（Pinterest Predicts 2027）</span><span>2026.12.09</span></div>
+        <div class="num">07</div>
+      </div>
+
+      <div class="card" data-index="7">
+        <div class="card-top">
+          <span class="tag">海外展開</span>
+          <span class="heat">🔥🔥🔥</span>
+        </div>
+        <h2>丸紅が米ヘアケアブランド「Kitsch」を子会社化</h2>
+        <p class="summary">丸紅は12月8日、ロサンゼルス発のヘアケア・ヘアアクセサリーブランド「Kitsch（キッチュ）」の持分を取得し、子会社化したと発表した。Kitschは2010年創業で年間売上高は5億ドル以上、米国の主要小売2万店超を含む世界約3万2千店で扱われ、ショート動画アプリ内のECも販売の柱になっている。日本の商社が米国のヘアケア市場に本格参入する動きとして注目される。</p>
+        <div class="meta"><span>出典：丸紅 ニュースリリース</span><span>2026.12.08</span></div>
+        <div class="num">08</div>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <div class="nav-btn" id="prevBtn">←</div>
+      <div class="dots" id="dots"></div>
+      <div class="nav-btn" id="nextBtn">→</div>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </div>
+
+  <div class="footer-note">
+    ※本レポートは公開情報をもとにした要約です。詳細は各出典元をご確認ください。<br>
+    次回は来週更新予定です。
+  </div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const dotsWrap = document.getElementById('dots');
+  const total = cards.length;
+  let current = 0;
+
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.addEventListener('click', ()=> goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  const dots = document.querySelectorAll('.dot');
+  const progressFill = document.getElementById('progressFill');
+  const counter = document.getElementById('counter');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function render(){
+    cards.forEach((c, i)=>{
+      c.classList.remove('active','prev');
+      if(i === current) c.classList.add('active');
+      else if(i < current) c.classList.add('prev');
+    });
+    dots.forEach((d,i)=> d.classList.toggle('active', i===current));
+    progressFill.style.width = ((current+1)/total*100) + '%';
+    counter.textContent = pad(current+1) + ' / ' + pad(total);
+  }
+
+  function goTo(i){
+    current = (i+total) % total;
+    render();
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', ()=> goTo(current+1));
+  document.getElementById('prevBtn').addEventListener('click', ()=> goTo(current-1));
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') goTo(current+1);
+    if(e.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  // touch swipe
+  let touchStartX = 0;
+  const stage = document.querySelector('.slider-stage');
+  stage.addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  stage.addEventListener('touchend', (e)=>{
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if(dx > 50) goTo(current-1);
+    if(dx < -50) goTo(current+1);
+  }, {passive:true});
+
+  render();
+</script>
+
+</body>
+</html>
