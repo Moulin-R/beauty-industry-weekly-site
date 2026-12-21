@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週次美容業界動向レポート ｜ 2026年12月14日 〜 12月22日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose: #c98a9c;
+    --rose-deep: #a8617a;
+    --gold: #c9a86a;
+    --cream: #faf6f1;
+    --cream-deep: #f1e9e0;
+    --ink: #2e2622;
+    --ink-soft: #6b5d55;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    background: radial-gradient(circle at 20% 10%, #f7e9ec 0%, #f3ece3 45%, #ece2d6 100%);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--ink);
+    overflow-x:hidden;
+    overflow-x:clip;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 32px 16px 48px;
+  }
+
+  .header{
+    text-align:center;
+    max-width:720px;
+    margin-bottom: 28px;
+    opacity:0;
+    animation: fadeDown .8s ease forwards;
+  }
+  .header .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing: 0.35em;
+    font-size: 13px;
+    color: var(--rose-deep);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1{
+    font-family:'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 5vw, 40px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height:1.4;
+  }
+  .header .sub{
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  /* ticker */
+  .ticker-wrap{
+    width:100%;
+    max-width: 880px;
+    height: 56px;
+    overflow:hidden;
+    border-top: 1px solid rgba(169,97,122,0.25);
+    border-bottom: 1px solid rgba(169,97,122,0.25);
+    margin-bottom: 30px;
+    background: #f7eef0;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .ticker-track{
+    display:flex;
+    align-items:center;
+    height: 56px;
+    width: max-content;
+    white-space:nowrap;
+    animation: scrollTicker 50s linear infinite;
+    will-change: transform;
+  }
+  .ticker-track span{
+    flex: 0 0 auto;
+    display:block;
+    padding: 0 30px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--rose-deep);
+    white-space:nowrap;
+  }
+  @keyframes scrollTicker{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-50%); }
+  }
+
+  .slider-stage{
+    position:relative;
+    width:100%;
+    max-width: 620px;
+    perspective: 1400px;
+  }
+
+  .progress-track{
+    width:100%;
+    max-width: 620px;
+    height: 3px;
+    background: rgba(169,97,122,0.15);
+    border-radius: 4px;
+    margin-bottom: 22px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--gold), var(--rose-deep));
+    width: 12.5%;
+    transition: width .45s cubic-bezier(.65,0,.35,1);
+  }
+
+  .cards{
+    position:relative;
+    width:100%;
+    display:grid;
+  }
+
+  .card{
+    position:relative;
+    grid-area:1 / 1;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 22px;
+    box-shadow: 0 20px 50px -18px rgba(120,70,90,0.35), inset 0 1px 0 rgba(255,255,255,0.7);
+    padding: 34px 32px 28px;
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform: translateX(40px) scale(.97);
+    pointer-events:none;
+    transition: opacity .5s cubic-bezier(.65,0,.35,1), transform .5s cubic-bezier(.65,0,.35,1);
+  }
+  .card.active{
+    opacity:1;
+    transform: translateX(0) scale(1);
+    pointer-events:auto;
+  }
+  .card.prev{
+    opacity:0;
+    transform: translateX(-40px) scale(.97);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom: 18px;
+  }
+  .tag{
+    display:inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .heat{
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .card h2{
+    font-family:'Noto Serif JP', serif;
+    font-size: clamp(19px, 3.4vw, 24px);
+    line-height:1.55;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .card p.summary{
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    flex-grow:1;
+  }
+  .card .meta{
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(169,97,122,0.3);
+    display:flex;
+    justify-content:space-between;
+    font-size: 11.5px;
+    color: var(--rose-deep);
+    letter-spacing: 0.03em;
+  }
+  .card .num{
+    position:absolute;
+    bottom: 18px;
+    right: 26px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: rgba(169,97,122,0.1);
+    font-weight:600;
+    pointer-events:none;
+  }
+
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 22px;
+    margin-top: 26px;
+  }
+  .nav-btn{
+    width: 46px;
+    height:46px;
+    border-radius:50%;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    color: var(--rose-deep);
+    font-size: 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition: all .25s ease;
+  }
+  .nav-btn:hover{
+    background: var(--rose-deep);
+    color: #fff;
+    transform: scale(1.06);
+  }
+
+  .dots{
+    display:flex;
+    gap: 9px;
+  }
+  .dot{
+    width: 8px;
+    height:8px;
+    border-radius:50%;
+    background: rgba(169,97,122,0.25);
+    cursor:pointer;
+    transition: all .3s ease;
+  }
+  .dot.active{
+    background: var(--rose-deep);
+    width: 22px;
+    border-radius: 5px;
+  }
+
+  .counter{
+    margin-top: 14px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+  }
+
+  .footer-note{
+    margin-top: 34px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align:center;
+    max-width: 560px;
+    line-height: 1.8;
+    opacity: .75;
+  }
+
+
+  /* back button */
+  .back-btn{
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin: 0 0 22px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--rose-deep);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration:none;
+    transition: background .25s ease, color .25s ease;
+  }
+  .back-btn:hover, .back-btn:focus-visible{ background: var(--rose-deep); color:#fff; outline:none; }
+  .nav-btn:focus-visible{ outline:2px solid var(--rose-deep); outline-offset:2px; }
+
+  @keyframes fadeDown{
+    from{ opacity:0; transform: translateY(-14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px){
+    .card{ padding: 26px 22px 22px; }
+    .ticker-wrap{ height: 50px; }
+    .ticker-track{ height: 50px; }
+    .ticker-track span{ padding: 0 20px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+  <a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+
+  <div class="header">
+    <div class="eyebrow">Weekly Beauty Industry Report</div>
+    <h1>週次美容業界動向レポート</h1>
+    <div class="sub">2026年12月14日 〜 12月22日 ｜ 全8件</div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>01｜日本ビューティ振興会が発足 化粧品・理美容・エステを横断しJ-Beautyを官民で推進 ｜</span>
+      <span>02｜美容科の入学者数が看護科を抜き専門課程で首位に 理容科も7年連続増加 ｜</span>
+      <span>03｜11月CPI、理美容料金の伸びは1%台 物価全体との差が開く ｜</span>
+      <span>04｜美容師・美容学生の83%が仕事でAIを活用 お客様の「AIで調べた」質問も増加 ｜</span>
+      <span>05｜休眠美容師の復職支援「HAREBI」開始 提携サロンで最長14日間の有給研修 ｜</span>
+      <span>06｜美容センサス2026年下期 30代男性の美容購入率が全22項目で上昇 ｜</span>
+      <span>07｜2027年ヘアトレンド予測は「ナチュラルリュクス」 伸びても崩れにくい設計がカギ ｜</span>
+      <span>08｜訪日客の予約を普段の管理画面で 「SAKURA」と「かんざし」が連携 ｜</span>
+      <span>01｜日本ビューティ振興会が発足 化粧品・理美容・エステを横断しJ-Beautyを官民で推進 ｜</span>
+      <span>02｜美容科の入学者数が看護科を抜き専門課程で首位に 理容科も7年連続増加 ｜</span>
+      <span>03｜11月CPI、理美容料金の伸びは1%台 物価全体との差が開く ｜</span>
+      <span>04｜美容師・美容学生の83%が仕事でAIを活用 お客様の「AIで調べた」質問も増加 ｜</span>
+      <span>05｜休眠美容師の復職支援「HAREBI」開始 提携サロンで最長14日間の有給研修 ｜</span>
+      <span>06｜美容センサス2026年下期 30代男性の美容購入率が全22項目で上昇 ｜</span>
+      <span>07｜2027年ヘアトレンド予測は「ナチュラルリュクス」 伸びても崩れにくい設計がカギ ｜</span>
+      <span>08｜訪日客の予約を普段の管理画面で 「SAKURA」と「かんざし」が連携 ｜</span>
+    </div>
+  </div>
+
+  <div class="slider-stage">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="cards" id="cards">
+
+      <div class="card active" data-index="0">
+        <div class="card-top">
+          <span class="tag">海外展開</span>
+          <span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span>
+        </div>
+        <h2>日本ビューティ振興会が発足 化粧品・理美容・エステを横断しJ-Beautyを官民で推進</h2>
+        <p class="summary">12月16日、一般社団法人「日本ビューティ振興会」が設立された。コーセー、滝川、MTG、タカラベルモントの4社が設立に加わり、化粧品・美容家電・理美容・エステ・ネイルまで業界の垣根を越えて海外販路の開拓をめざす。訪日客の取り込みと海外展開を両立させる「オールバウンド戦略」、日本の美を示す認証・表彰制度の検討、広告規制などの制度整備に向けた提言も掲げる。10月に発足した国会議員連盟が設立を後押ししている。</p>
+        <div class="meta"><span>出典：理美容ニュース／ビュートピア</span><span>2026.12.16</span></div>
+        <div class="num">01</div>
+      </div>
+
+      <div class="card" data-index="1">
+        <div class="card-top">
+          <span class="tag">人材・教育</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>美容科の入学者数が看護科を抜き専門課程で首位に 理容科も7年連続増加</h2>
+        <p class="summary">文部科学省の令和8年度学校基本調査で、専修学校専門課程の美容科入学者は2万1,910人（前年度比6.7%増）となり、54学科の中で最多となった。長く首位だった看護科を上回り、専門課程全体の約8%を占める。男女比はおよそ2対8。理容科も1,229人（同6.6%増）で7年連続の増加となった。人手不足が続く業界には明るい材料で、新卒の受け入れ体制や教育制度の整備がいっそう重要になる。</p>
+        <div class="meta"><span>出典：理美容ニュース（文部科学省 学校基本調査）</span><span>2026.12.17</span></div>
+        <div class="num">02</div>
+      </div>
+
+      <div class="card" data-index="2">
+        <div class="card-top">
+          <span class="tag">市場動向</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>11月CPI、理美容料金の伸びは1%台 物価全体との差が開く</h2>
+        <p class="summary">総務省の11月消費者物価指数で、理髪料・カット代・パーマ代はいずれも前年同月比1.2%、ヘアカラー代は1.3%、エステ料金は1.0%の上昇にとどまった。生鮮食品を除く総合は2.6%上昇しており、理美容料金の伸びは物価全体より1〜1.5ポイントほど低い。前月比でも総合の0.8%に対し理美容は0〜0.2%だった。材料費や人件費の上昇分を価格に転嫁しきれていない状況がうかがえ、メニュー価格の見直しが引き続き課題となる。</p>
+        <div class="meta"><span>出典：理美容ニュース（総務省 消費者物価指数）</span><span>2026.12.19</span></div>
+        <div class="num">03</div>
+      </div>
+
+      <div class="card" data-index="3">
+        <div class="card-top">
+          <span class="tag">DX・AI</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>美容師・美容学生の83%が仕事でAIを活用 お客様の「AIで調べた」質問も増加</h2>
+        <p class="summary">b-exが美容師・美容学生351人と一般消費者129人に行った調査で、美容師側の83%が月1回以上仕事でAIを使っていると答えた。用途は接客説明やPOP作成（41%）、カラーレシピ（36%）、SNS投稿文（36%）が上位。直近1か月にお客様からAIで得た情報について質問された美容師は54%にのぼった。一方、AIを最も頼れる情報源とした人は1%にとどまり、最多はメーカーサイトの37%。AIの知識を前提にした接客力が問われ始めている。</p>
+        <div class="meta"><span>出典：理美容ニュース（b-ex調査）</span><span>2026.12.19</span></div>
+        <div class="num">04</div>
+      </div>
+
+      <div class="card" data-index="4">
+        <div class="card-top">
+          <span class="tag">経営課題</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>休眠美容師の復職支援「HAREBI」開始 提携サロンで最長14日間の有給研修</h2>
+        <p class="summary">jobiが、離職などで現場を離れた美容師の職場復帰を支える「HAREBI」を始めた。専任コーディネーターがブランクや離職理由に合わせた復職プランを作り、提携サロンは最長14日間の有給研修と採用面談を行う仕組み。EARTHやAB&amp;Companyなど全国1,000店舗超を展開する11社が参加し、美容師は無料で利用できる。5年間で1,500人の復職を目標に掲げる。人手不足に悩むサロンにとって、新しい採用ルートになりうる取り組みだ。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.12.15</span></div>
+        <div class="num">05</div>
+      </div>
+
+      <div class="card" data-index="5">
+        <div class="card-top">
+          <span class="tag">市場動向</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>美容センサス2026年下期 30代男性の美容購入率が全22項目で上昇</h2>
+        <p class="summary">ホットペッパービューティーアカデミーが1万3,200人を対象に行った調査で、30代男性の美容商品の購入率が全22項目で前年を上回った。基礎化粧品は70.5%（3.3pt増）、メイクアイテムは19.6%（3.9pt増）。一方、これまで男性美容をけん引してきた10〜20代男性は購入率が下がった。美容医療のリピート率は男性で69.4%と4年連続の上昇。メンズ客の中心が30代へ広がりつつあり、店販やメニュー提案を見直す好機といえる。</p>
+        <div class="meta"><span>出典：ホットペッパービューティーアカデミー</span><span>2026.12.18</span></div>
+        <div class="num">06</div>
+      </div>
+
+      <div class="card" data-index="6">
+        <div class="card-top">
+          <span class="tag">トレンド</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>2027年ヘアトレンド予測は「ナチュラルリュクス」 伸びても崩れにくい設計がカギ</h2>
+        <p class="summary">理美容ニュースのコラムが、2027年のヘアトレンドを「ナチュラルリュクス」と予測した。AIが生む均一な美しさへの反動や物価高を背景に、自然な毛流れと長持ちするデザインが求められるとの見立てだ。スタイルはマッシュウルフやくびれミディアム、韓国発のハッシュカット、男性はフェードを生かしたバーバー系。カラーはシフォンオリーブやウォームショコラ、根元が目立ちにくい極細ハイライトやバレイヤージュが挙がっている。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.12.14</span></div>
+        <div class="num">07</div>
+      </div>
+
+      <div class="card" data-index="7">
+        <div class="card-top">
+          <span class="tag">インバウンド</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>訪日客の予約を普段の管理画面で 「SAKURA」と「かんざし」が連携</h2>
+        <p class="summary">訪日外国人向けの美容サロン予約サービス「SAKURA Beauty Bookings」（+81）と、サロン向け予約一元管理の「かんざし」（パシフィックポーター）が連携を始めた。かんざしで管理する空き枠がSAKURAに自動で反映され、SAKURA経由の予約はかんざしに自動登録される。サロンは普段の予約管理のやり方を大きく変えずに、海外からのお客様を受け入れられる。インバウンド需要を取り込みたい店舗にとって、導入のハードルが下がる動きだ。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.12.16</span></div>
+        <div class="num">08</div>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <div class="nav-btn" id="prevBtn" role="button" tabindex="0" aria-label="前の記事">←</div>
+      <div class="dots" id="dots"></div>
+      <div class="nav-btn" id="nextBtn" role="button" tabindex="0" aria-label="次の記事">→</div>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </div>
+
+  <div class="footer-note">
+    ※本レポートは公開情報をもとにした要約です。詳細は各出典元をご確認ください。<br>
+    次回は来週更新予定です。
+  </div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const dotsWrap = document.getElementById('dots');
+  const total = cards.length;
+  let current = 0;
+
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.addEventListener('click', ()=> goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  const dots = document.querySelectorAll('.dot');
+  const progressFill = document.getElementById('progressFill');
+  const counter = document.getElementById('counter');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function render(){
+    cards.forEach((c, i)=>{
+      c.classList.remove('active','prev');
+      if(i === current) c.classList.add('active');
+      else if(i < current) c.classList.add('prev');
+    });
+    dots.forEach((d,i)=> d.classList.toggle('active', i===current));
+    progressFill.style.width = ((current+1)/total*100) + '%';
+    counter.textContent = pad(current+1) + ' / ' + pad(total);
+  }
+
+  function goTo(i){
+    current = (i+total) % total;
+    render();
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', ()=> goTo(current+1));
+  document.getElementById('prevBtn').addEventListener('click', ()=> goTo(current-1));
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') goTo(current+1);
+    if(e.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  // touch swipe
+  let touchStartX = 0;
+  const stage = document.querySelector('.slider-stage');
+  stage.addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  stage.addEventListener('touchend', (e)=>{
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if(dx > 50) goTo(current-1);
+    if(dx < -50) goTo(current+1);
+  }, {passive:true});
+
+  render();
+</script>
+
+</body>
+</html>
