@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週次美容業界動向レポート ｜ 2026年12月22日 〜 12月29日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose: #c98a9c;
+    --rose-deep: #a8617a;
+    --gold: #c9a86a;
+    --cream: #faf6f1;
+    --cream-deep: #f1e9e0;
+    --ink: #2e2622;
+    --ink-soft: #6b5d55;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    background: radial-gradient(circle at 20% 10%, #f7e9ec 0%, #f3ece3 45%, #ece2d6 100%);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--ink);
+    overflow-x:hidden;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 32px 16px 48px;
+  }
+
+
+  .back-btn{
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom: 22px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--rose-deep);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration:none;
+    transition: all .25s ease;
+  }
+  .back-btn:hover,.back-btn:focus-visible{ background: var(--rose-deep); color:#fff; outline:none; }
+  .meta{ gap: 12px; }
+  .meta span:last-child{ white-space:nowrap; }
+
+  .header{
+    text-align:center;
+    max-width:720px;
+    margin-bottom: 28px;
+    opacity:0;
+    animation: fadeDown .8s ease forwards;
+  }
+  .header .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing: 0.35em;
+    font-size: 13px;
+    color: var(--rose-deep);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1{
+    font-family:'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 5vw, 40px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height:1.4;
+  }
+  .header .sub{
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  /* ticker */
+  .ticker-wrap{
+    width:100%;
+    max-width: 880px;
+    height: 56px;
+    overflow:hidden;
+    border-top: 1px solid rgba(169,97,122,0.25);
+    border-bottom: 1px solid rgba(169,97,122,0.25);
+    margin-bottom: 30px;
+    background: #f7eef0;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .ticker-track{
+    display:flex;
+    align-items:center;
+    height: 56px;
+    width: max-content;
+    white-space:nowrap;
+    animation: scrollTicker 50s linear infinite;
+    will-change: transform;
+  }
+  .ticker-track span{
+    flex: 0 0 auto;
+    display:block;
+    padding: 0 30px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--rose-deep);
+    white-space:nowrap;
+  }
+  @keyframes scrollTicker{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-50%); }
+  }
+
+  .slider-stage{
+    position:relative;
+    width:100%;
+    max-width: 620px;
+    perspective: 1400px;
+  }
+
+  .progress-track{
+    width:100%;
+    max-width: 620px;
+    height: 3px;
+    background: rgba(169,97,122,0.15);
+    border-radius: 4px;
+    margin-bottom: 22px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--gold), var(--rose-deep));
+    width: 12.5%;
+    transition: width .45s cubic-bezier(.65,0,.35,1);
+  }
+
+  .cards{
+    position:relative;
+    width:100%;
+    height: 500px;
+  }
+
+  .card{
+    position:absolute;
+    inset:0;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 22px;
+    box-shadow: 0 20px 50px -18px rgba(120,70,90,0.35), inset 0 1px 0 rgba(255,255,255,0.7);
+    padding: 34px 32px 28px;
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform: translateX(40px) scale(.97);
+    pointer-events:none;
+    transition: opacity .5s cubic-bezier(.65,0,.35,1), transform .5s cubic-bezier(.65,0,.35,1);
+  }
+  .card.active{
+    opacity:1;
+    transform: translateX(0) scale(1);
+    pointer-events:auto;
+  }
+  .card.prev{
+    opacity:0;
+    transform: translateX(-40px) scale(.97);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom: 18px;
+  }
+  .tag{
+    display:inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .heat{
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .card h2{
+    font-family:'Noto Serif JP', serif;
+    font-size: clamp(19px, 3.4vw, 24px);
+    line-height:1.55;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .card p.summary{
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    flex-grow:1;
+  }
+  .card .meta{
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(169,97,122,0.3);
+    display:flex;
+    justify-content:space-between;
+    font-size: 11.5px;
+    color: var(--rose-deep);
+    letter-spacing: 0.03em;
+  }
+  .card .num{
+    position:absolute;
+    bottom: 18px;
+    right: 26px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: rgba(169,97,122,0.1);
+    font-weight:600;
+    pointer-events:none;
+  }
+
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 22px;
+    margin-top: 26px;
+  }
+  .nav-btn{
+    width: 46px;
+    height:46px;
+    border-radius:50%;
+    border: 1px solid rgba(169,97,122,0.35);
+    background: rgba(255,255,255,0.6);
+    color: var(--rose-deep);
+    font-size: 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition: all .25s ease;
+  }
+  .nav-btn:hover{
+    background: var(--rose-deep);
+    color: #fff;
+    transform: scale(1.06);
+  }
+
+  .dots{
+    display:flex;
+    gap: 9px;
+  }
+  .dot{
+    width: 8px;
+    height:8px;
+    border-radius:50%;
+    background: rgba(169,97,122,0.25);
+    cursor:pointer;
+    transition: all .3s ease;
+  }
+  .dot.active{
+    background: var(--rose-deep);
+    width: 22px;
+    border-radius: 5px;
+  }
+
+  .counter{
+    margin-top: 14px;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+  }
+
+  .footer-note{
+    margin-top: 34px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align:center;
+    max-width: 560px;
+    line-height: 1.8;
+    opacity: .75;
+  }
+
+  @keyframes fadeDown{
+    from{ opacity:0; transform: translateY(-14px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px){
+    .cards{ height: 630px; }
+    .card{ padding: 26px 22px 22px; }
+    .ticker-wrap{ height: 50px; }
+    .ticker-track{ height: 50px; }
+    .ticker-track span{ padding: 0 20px; font-size: 13px; }
+  }
+  @media (max-width: 360px){
+    .cards{ height: 720px; }
+  }
+</style>
+</head>
+<body>
+  <a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+
+  <div class="header">
+    <div class="eyebrow">Weekly Beauty Industry Report</div>
+    <h1>週次美容業界動向レポート</h1>
+    <div class="sub">2026年12月22日 〜 12月29日 ｜ 全8件</div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>01｜厚労省の生衛関係予算55億円、前年度比31％増 ｜</span>
+      <span>02｜染毛剤出荷が前年割れ、縮毛矯正剤はパーマ剤金額の66％ ｜</span>
+      <span>03｜30代男性、基礎化粧品・メイク全22品目で購入率アップ ｜</span>
+      <span>04｜2027年ヘア予測、レイヤーカットとグレイブレンディングに注目 ｜</span>
+      <span>05｜ミルボンで不正アクセス、情報4万7,245件の漏えいを確認 ｜</span>
+      <span>06｜ビューティガレージ、面貸しマッチング「b-pocket」を傘下に ｜</span>
+      <span>07｜エステティックJIS「JIS Y 0101」制定、インバウンドも視野 ｜</span>
+      <span>08｜AI頭皮分析「MIRRORSCOPE AI」、2027年1月に提供開始 ｜</span>
+      <span>01｜厚労省の生衛関係予算55億円、前年度比31％増 ｜</span>
+      <span>02｜染毛剤出荷が前年割れ、縮毛矯正剤はパーマ剤金額の66％ ｜</span>
+      <span>03｜30代男性、基礎化粧品・メイク全22品目で購入率アップ ｜</span>
+      <span>04｜2027年ヘア予測、レイヤーカットとグレイブレンディングに注目 ｜</span>
+      <span>05｜ミルボンで不正アクセス、情報4万7,245件の漏えいを確認 ｜</span>
+      <span>06｜ビューティガレージ、面貸しマッチング「b-pocket」を傘下に ｜</span>
+      <span>07｜エステティックJIS「JIS Y 0101」制定、インバウンドも視野 ｜</span>
+      <span>08｜AI頭皮分析「MIRRORSCOPE AI」、2027年1月に提供開始 ｜</span>
+    </div>
+  </div>
+
+  <div class="slider-stage">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="cards" id="cards">
+
+      <div class="card active" data-index="0">
+        <div class="card-top">
+          <span class="tag">法改正・制度</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>厚労省の2027年度予算、生活衛生関係営業に55億円 特別償却制度も2年延長</h2>
+        <p class="summary">厚生労働省が公表した2027年度予算案で、美容業を含む生活衛生関係営業向けの予算は総額55億円となり、前年度から13億円、率にして約31％の増額となった。税制改正では、生活衛生同業組合が設ける共同利用施設の特別償却制度が2年延長される一方、対象となる建物の取得価額要件は650万円以上から700万円以上へ引き上げられる。今後示される補助・支援メニューの中身に注目したい。</p>
+        <div class="meta"><span>出典：理美容ニュース（厚生労働省発表）</span><span>2026.12.26</span></div>
+        <div class="num">01</div>
+      </div>
+
+      <div class="card" data-index="1">
+        <div class="card-top">
+          <span class="tag">市場動向</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>2025年の染毛剤出荷は数量4.7％減・金額7.4％減 パーマ剤は縮毛矯正が金額の66％</h2>
+        <p class="summary">業界の出荷統計をもとにした報道によると、2025年の国内向け染毛剤の出荷は、数量で4.7％、金額で7.4％前年を下回った。パーマネント用剤も金額で前年比1.5％減となったが、その内訳では縮毛矯正剤が全体の66％を占め、ウェーブよりストレートを求める需要の強さがあらためて示された。カラーの来店周期やメニュー構成、薬剤の仕入れ計画を見直す材料になりそうだ。</p>
+        <div class="meta"><span>出典：理美容ニュース</span><span>2026.12.24–25</span></div>
+        <div class="num">02</div>
+      </div>
+
+      <div class="card" data-index="2">
+        <div class="card-top">
+          <span class="tag">市場動向</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>男性美容の主役は30代へ 基礎化粧品・メイク全22品目で購入率アップ</h2>
+        <p class="summary">ホットペッパービューティーアカデミーの「美容センサス2026年下期」によると、30代男性の基礎化粧品の購入率は70.5％（前年差+3.3pt）、メイクアイテムは19.6％（同+3.9pt）に上がり、調べた22品目すべてで2pt以上伸びた。日焼け止めや美容液、コンシーラーの伸びが目立つ一方、20代男性のメイク購入率は下がった。身だしなみとしての美容が30代に定着しつつあり、メンズ向けの店販や提案の好機といえる。</p>
+        <div class="meta"><span>出典：ビュートピア（ホットペッパービューティーアカデミー調べ）</span><span>2026.12.25</span></div>
+        <div class="num">03</div>
+      </div>
+
+      <div class="card" data-index="3">
+        <div class="card-top">
+          <span class="tag">トレンド</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>2027年のヘア予測が出そろう 国内はレイヤーカット、海外は白髪を“ぼかす”カラー</h2>
+        <p class="summary">ホットペッパービューティーアカデミーは研究員コラムで2027年に注目する美容トレンド10テーマを予測し、ヘアではレイヤーカットに注目していると報じられている。英国のライフスタイル誌も、白髪を隠さずローライトや細いハイライトでなじませる「グレイブレンディング」や、あご先丈の柔らかなボブ、落ち着いたワインレッド系を2027年の有力候補に挙げた。年明けのスタイル提案やSNS発信の参考にしたい。</p>
+        <div class="meta"><span>出典：理美容ニュース／Country &amp; Town House</span><span>2026.12</span></div>
+        <div class="num">04</div>
+      </div>
+
+      <div class="card" data-index="4">
+        <div class="card-top">
+          <span class="tag">経営課題</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>ミルボンで不正アクセス3件 美容室・代理店などの情報4万7,245件が漏えい</h2>
+        <p class="summary">ミルボンは12月21日、自社と業務委託先で計3件の不正アクセスが起きたと発表した。うち1件では、教育サービス「エデュケーションiD」の会員情報に関わる美容室や取引代理店、美容学校の名称・住所・電話番号など4万7,245件の流出が確認され、残る2件は調査中。12月17日に個人情報保護委員会へ報告済みで、二次被害は確認されていないという。取引先や外部サービスとの情報管理を点検したい。</p>
+        <div class="meta"><span>出典：WWDJAPAN</span><span>2026.12.22</span></div>
+        <div class="num">05</div>
+      </div>
+
+      <div class="card" data-index="5">
+        <div class="card-top">
+          <span class="tag">業界再編</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>ビューティガレージが面貸しマッチング「b-pocket」のプラスルームを子会社化</h2>
+        <p class="summary">理美容機器・商材大手のビューティガレージは12月24日、サロンとフリーランス理美容師をつなぐマッチングサービス「b-pocket」を運営するプラスルーム（大阪府枚方市）の全株式を取得し、子会社にした。b-pocketにはフリーランス理美容師300人超、サロン約800店が登録している。取得額は非公表で、開業支援やソリューション事業の強化が狙い。業務委託型の働き方が業界の受け皿として存在感を増している。</p>
+        <div class="meta"><span>出典：M&amp;Aオンライン</span><span>2026.12.24</span></div>
+        <div class="num">06</div>
+      </div>
+
+      <div class="card" data-index="6">
+        <div class="card-top">
+          <span class="tag">J-Beauty</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>エステに日本産業規格「JIS Y 0101」制定 運営と品質の共通基準でインバウンドも視野</h2>
+        <p class="summary">経済産業省は12月21日、エステティックサロンの運営管理とサービス品質に関するJIS（日本産業規格）「JIS Y 0101」の制定を発表した。施術の技術ではなく、安全管理や法令遵守、利用者への説明といったサロン運営の共通指針を定めたもので、日本エステティック機構と業界7団体などが約3年かけてまとめた。訪日客を含む国内外の消費者に日本式エステの安心感を伝える狙いがあり、J-Beauty推進の土台としても期待される。</p>
+        <div class="meta"><span>出典：ビュートピア</span><span>2026.12.25</span></div>
+        <div class="num">07</div>
+      </div>
+
+      <div class="card" data-index="7">
+        <div class="card-top">
+          <span class="tag">新技術</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>サロン向けAIが続々 頭皮を約5分で分析「MIRRORSCOPE AI」、写真からカラー剤提案も</h2>
+        <p class="summary">ヴェラスは、皮脂量・フケ量・敏感度・毛髪密度・毛髪の太さの5項目を約5分で解析するサロン向けAI頭皮分析システム「MIRRORSCOPE AI」を2027年1月に提供開始する。導入価格は20万円（税別）で、2年目以降は月額5,000円（税別）のシステム料がかかる。美容師向けアプリ「カラログ」にも、写真1枚から適したカラー剤をAIが提案する機能が加わった。カウンセリングの見える化と提案の標準化に役立ちそうだ。</p>
+        <div class="meta"><span>出典：NEWSCAST／理美容ニュース</span><span>2026.12.16–26</span></div>
+        <div class="num">08</div>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <div class="nav-btn" id="prevBtn">←</div>
+      <div class="dots" id="dots"></div>
+      <div class="nav-btn" id="nextBtn">→</div>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </div>
+
+  <div class="footer-note">
+    ※本レポートは公開情報をもとにした要約です。詳細は各出典元をご確認ください。<br>
+    次回は来週更新予定です。
+  </div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const dotsWrap = document.getElementById('dots');
+  const total = cards.length;
+  let current = 0;
+
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.addEventListener('click', ()=> goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  const dots = document.querySelectorAll('.dot');
+  const progressFill = document.getElementById('progressFill');
+  const counter = document.getElementById('counter');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function render(){
+    cards.forEach((c, i)=>{
+      c.classList.remove('active','prev');
+      if(i === current) c.classList.add('active');
+      else if(i < current) c.classList.add('prev');
+    });
+    dots.forEach((d,i)=> d.classList.toggle('active', i===current));
+    progressFill.style.width = ((current+1)/total*100) + '%';
+    counter.textContent = pad(current+1) + ' / ' + pad(total);
+  }
+
+  function goTo(i){
+    current = (i+total) % total;
+    render();
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', ()=> goTo(current+1));
+  document.getElementById('prevBtn').addEventListener('click', ()=> goTo(current-1));
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') goTo(current+1);
+    if(e.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  // touch swipe
+  let touchStartX = 0;
+  const stage = document.querySelector('.slider-stage');
+  stage.addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  stage.addEventListener('touchend', (e)=>{
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if(dx > 50) goTo(current-1);
+    if(dx < -50) goTo(current+1);
+  }, {passive:true});
+
+  render();
+</script>
+
+</body>
+</html>
